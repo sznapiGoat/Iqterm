@@ -49,10 +49,10 @@ export function Header() {
         </nav>
 
         <div className="flex items-center gap-2">
-          <Button asChild variant="signal" size="md" className="hidden sm:inline-flex">
-            <a href={`tel:${site.phoneHref}`}>
+          <Button asChild variant="signal" size="md" className="px-4 sm:px-5">
+            <a href={`tel:${site.phoneHref}`} aria-label={`Zavolat na ${site.phone}`}>
               <Phone className="h-4 w-4" aria-hidden />
-              {site.phone}
+              <span className="hidden sm:inline">{site.phone}</span>
             </a>
           </Button>
           <button

@@ -104,9 +104,9 @@ export function Realizace() {
 
             {/* Sloupcová sazba, ne pevný ořez: telefonní snímky na výšku by se
                 ve 4:3 uřízly přesně tam, kde je ta namontovaná věc. */}
-            <RevealGroup className="mt-12 columns-1 gap-5 sm:columns-2 lg:columns-3">
+            <RevealGroup className="mt-12 columns-2 gap-3 sm:gap-5 lg:columns-3">
               {shown.map((photo, i) => (
-                <RevealItem key={photo.src} className="mb-5 break-inside-avoid">
+                <RevealItem key={photo.src} className="mb-3 break-inside-avoid sm:mb-5">
                   <button
                     type="button"
                     onClick={() => setOpen(i)}
@@ -120,7 +120,7 @@ export function Realizace() {
                         src={photo.src}
                         alt={photo.alt}
                         fill
-                        sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 92vw"
+                        sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 46vw"
                         className="object-cover"
                       />
                       <span className="absolute inset-0 bg-ink/0 transition-colors duration-300 group-hover/photo:bg-ink/10" />
