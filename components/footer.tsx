@@ -10,7 +10,7 @@ export function Footer() {
               IQ TERMO
             </span>
             <p className="mt-3 max-w-[38ch] text-[14px] leading-relaxed text-ink-muted text-pretty">
-              {site.name} — {footerLead}
+              {site.name}, {footerLead}
             </p>
             <div className="mt-4 flex flex-wrap gap-x-5 gap-y-1 font-mono text-[12px]">
               <a href={`tel:${site.phoneHref}`} className="text-ink hover:text-signal">

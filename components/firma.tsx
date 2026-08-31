@@ -3,7 +3,7 @@ import { Reveal, RevealGroup, RevealItem } from '@/components/ui/reveal';
 import { SectionHead } from '@/components/section';
 import { doklady, identity, sections, site } from '@/lib/site';
 
-/** Ikona k dokladu — text je v lib/site.ts, tady se jen páruje kresba. */
+/** Ikona k dokladu. Text je v lib/site.ts, tady se jen páruje kresba. */
 const ikony = {
   nabidka: FileText,
   protokoly: ClipboardList,

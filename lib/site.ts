@@ -1,5 +1,5 @@
 /**
- * Jediný zdroj pravdy pro obsah webu. Komponenty nikdy nemají text natvrdo —
+ * Jediný zdroj pravdy pro obsah webu. Komponenty nikdy nemají text natvrdo,
  * berou ho odsud, aby se dal upravit na jednom místě.
  *
  * TODO od klienta (dokud tam nebude, drží to zástupné hodnoty):
@@ -13,7 +13,7 @@
 export const site = {
   name: 'IQ Termo mountings s.r.o.',
   short: 'IQ Termo',
-  tagline: 'Vytápění, chlazení a rekuperace — Ostrava',
+  tagline: 'Vytápění, chlazení a rekuperace v Ostravě',
   phone: '703 316 853',
   phoneHref: '+420703316853',
   email: 'iqtermomontaze@gmail.com',
@@ -44,13 +44,13 @@ export const branches: Array<{
 }> = [
   {
     id: 'teplo',
-    label: 'Větev 01 — teplo',
+    label: 'Větev 01: teplo',
     title: 'Otopná soustava od zdroje po poslední smyčku',
-    lead: 'Zdroj tepla, rozvody, podlahovka i radiátory. Děláme celek, ne jen výměnu kotle — proto sedí teplotní spád a soustava nepřetápí.',
+    lead: 'Zdroj tepla, rozvody, podlahovka i radiátory. Děláme celek, ne jen výměnu kotle. Proto sedí teplotní spád a soustava nepřetápí.',
   },
   {
     id: 'vzduch',
-    label: 'Větev 02 — vzduch',
+    label: 'Větev 02: vzduch',
     title: 'Chlazení a řízené větrání s rekuperací',
     lead: 'Klimatizace a rekuperace se plánují spolu s topením, ne dodatečně. Rozvody se pak vejdou do podhledu a jednotka není slyšet v ložnici.',
   },
@@ -100,7 +100,7 @@ export const services: Service[] = [
   {
     id: 'zdroje-tepla',
     branch: 'teplo',
-    title: 'Zdroje tepla — kotle',
+    title: 'Zdroje tepla a kotle',
     lead: 'Kondenzační plynové, elektrokotle i kotle na tuhá paliva. Včetně odtahu spalin, zabezpečovacího zařízení a uvedení do provozu.',
     points: [
       'kondenzační plynový kotel s ekvitermní regulací',
@@ -109,7 +109,7 @@ export const services: Service[] = [
     ],
     photo: '',
     photoAlt: '',
-    shot: 'Kotelna po dokončení — kotel, čerpadlová skupina, srovnané rozvody.',
+    shot: 'Kotelna po dokončení: kotel, čerpadlová skupina, srovnané rozvody.',
   },
   {
     id: 'tepelna-cerpadla',
@@ -151,7 +151,7 @@ export const services: Service[] = [
     ],
     photo: '',
     photoAlt: '',
-    shot: 'Rozvody rekuperace v podhledu před zaklopením — nejvíc vypovídající záběr.',
+    shot: 'Rozvody rekuperace v podhledu před zaklopením, nejvíc vypovídající záběr.',
   },
 ];
 
@@ -204,7 +204,7 @@ export const process: Array<{ step: string; title: string; text: string }> = [
   {
     step: '05',
     title: 'Zkoušky a předání',
-    text: 'Tlaková zkouška, zaregulování, zaškolení obsluhy a papíry — protokoly, záruční listy, revize.',
+    text: 'Tlaková zkouška, zaregulování, zaškolení obsluhy a papíry: protokoly, záruční listy, revize.',
   },
   {
     step: '06',
@@ -222,7 +222,7 @@ export type Photo = {
   h: number;
 };
 
-/** w/h jsou povinné — drží layout bez skoků. Zjisti je skriptem, ne odhadem. */
+/** w/h jsou povinné, drží layout bez skoků. Zjisti je skriptem, ne odhadem. */
 export const photos: Photo[] = [];
 
 export const photoGroups: Array<{ id: string; label: string }> = [
@@ -240,7 +240,7 @@ export type PriceGroup = {
   rows: Array<{ label: string; value: string }>;
 };
 
-/** Zatím prázdné — dokud nejsou reálná čísla, ceník ukazuje, z čeho se cena skládá. */
+/** Zatím prázdné. Dokud nejsou reálná čísla, ceník ukazuje, z čeho se cena skládá. */
 export const priceGroups: PriceGroup[] = [];
 
 export const priceFactors: Array<{ title: string; text: string }> = [
@@ -267,7 +267,7 @@ export const hero = {
   label: 'Ostrava a okolí · od zdroje po výdech',
   titleA: 'Teplo a čerstvý vzduch',
   titleB: 'v jednom domě',
-  lead: 'Montujeme vytápění, klimatizace, tepelná čerpadla a řízené větrání s rekuperací — pro rodinné a bytové domy i pro provozovny. Jeden dodavatel na topení i vzduch znamená, že se systémy neperou mezi sebou.',
+  lead: 'Montujeme vytápění, klimatizace, tepelná čerpadla a řízené větrání s rekuperací pro rodinné a bytové domy i pro provozovny. Jeden dodavatel na topení i vzduch znamená, že se systémy neperou mezi sebou.',
   ctaSecondary: 'Co montujeme',
   notes: ['Prohlídka na místě bez poplatku'],
 };
@@ -275,12 +275,12 @@ export const hero = {
 /** Legenda k řezu domem v hero sekci. Čísla odpovídají kresbě. */
 export const schemaLegend: Array<{ n: string; label: string; branch: Branch }> = [
   { n: '1', label: 'Podlahovka', branch: 'teplo' },
-  { n: '2', label: 'Kotel / zdroj', branch: 'teplo' },
+  { n: '2', label: 'Zdroj tepla', branch: 'teplo' },
   { n: '3', label: 'Klimatizace', branch: 'vzduch' },
   { n: '4', label: 'Rekuperace', branch: 'vzduch' },
 ];
 
-/** Hlavičky sekcí — štítek, nadpis, lead. */
+/** Hlavičky sekcí: štítek, nadpis, lead. */
 export const sections = {
   sluzby: {
     label: 'Co montujeme',
@@ -295,7 +295,7 @@ export const sections = {
   realizace: {
     label: 'Realizace',
     title: 'Hotové zakázky z Ostravy a okolí',
-    lead: 'Fotky z dokončených montáží — kotelny, podlahovky, klimatizace i rozvody rekuperace.',
+    lead: 'Fotky z dokončených montáží: kotelny, podlahovky, klimatizace i rozvody rekuperace.',
     leadPrazdno: 'Fotky z dokončených montáží doplňujeme. Zatím je tady vidět, co na nich bude.',
     prazdnyRamecek: 'Místo pro fotku',
   },
@@ -311,14 +311,14 @@ export const sections = {
     nazevLabel: 'Název',
     siteLabel: 'Průběžně z montáží',
     title: 'Než někoho pustíte do domu, chcete vědět, kdo to je',
-    lead: 'Proto je tady na jednom místě všechno, co si jde ověřit — údaje o firmě i to, co po montáži zůstane na papíře.',
+    lead: 'Proto je tady na jednom místě všechno, co si jde ověřit: údaje o firmě i to, co po montáži zůstane na papíře.',
   },
   kontakt: {
     label: 'Kontakt',
     title: 'Nejrychlejší je telefon',
     lead: 'Bereme ho i z lešení. Když se nedovoláte, jsme v hluku a voláme zpátky.',
     formLabel: 'Nebo napište',
-    formLead: 'Vyplňte, co potřebujete, a odešlete. Otevře se vám e-mail s předvyplněnou zprávou — nic se nikam neukládá.',
+    formLead: 'Vyplňte, co potřebujete, a odešlete. Otevře se vám e-mail s předvyplněnou zprávou, nic se nikam neukládá.',
     kdeLabel: 'Kde jezdíme',
     kde: 'Ostrava a Moravskoslezský kraj. Dál po domluvě, u větších zakázek bez problému.',
     kdyLabel: 'Kdy volat',
@@ -328,7 +328,7 @@ export const sections = {
 
 /** Co zákazník dostane na papíře. Ikona se páruje v components/firma.tsx. */
 export const footerLead =
-  'Montáže vytápění, chlazení a řízeného větrání v Ostravě a okolí.';
+  'montáže vytápění, chlazení a řízeného větrání v Ostravě a okolí.';
 
 export const doklady: Array<{ id: string; title: string; text: string }> = [
   {

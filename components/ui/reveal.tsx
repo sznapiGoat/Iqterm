@@ -122,7 +122,7 @@ export function useItemVariants() {
   return reduce ? revealItemStatic : revealItem;
 }
 
-/** Položka uvnitř RevealGroup — bere stagger z rodiče, ne z vlastního whileInView. */
+/** Položka uvnitř RevealGroup: bere stagger z rodiče, ne z vlastního whileInView. */
 export function RevealItem({
   children,
   className,

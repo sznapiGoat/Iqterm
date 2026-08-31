@@ -27,7 +27,7 @@ const SMYCKY = (() => {
 
 /**
  * Řez rodinným domem místo hero fotky: čtyři systémy, které firma montuje,
- * na jednom obrázku. Kresba, ne dekorace — čísla odpovídají legendě pod ní.
+ * na jednom obrázku. Kresba, ne dekorace, čísla odpovídají legendě pod ní.
  */
 export function DumSchema({ className }: { className?: string }) {
   const reduce = useReducedMotion();
@@ -70,7 +70,7 @@ export function DumSchema({ className }: { className?: string }) {
         {/* příčka technické místnosti */}
         <line x1="452" y1="272" x2="452" y2="392" stroke={INK} strokeWidth="1.25" />
 
-        {/* 1 — podlahové vytápění */}
+        {/* 1: podlahové vytápění */}
         <motion.path
           d={SMYCKY}
           fill="none"
@@ -82,14 +82,14 @@ export function DumSchema({ className }: { className?: string }) {
         />
         <line x1="88" y1="378" x2="440" y2="378" stroke={INK} strokeOpacity="0.35" strokeWidth="1" />
 
-        {/* 2 — kotel / zdroj tepla v technické místnosti */}
+        {/* 2: kotel nebo jiný zdroj tepla v technické místnosti */}
         <rect x="480" y="292" width="62" height="82" fill="none" stroke={WARM} strokeWidth="2" />
         <line x1="480" y1="316" x2="542" y2="316" stroke={WARM} strokeWidth="1.25" />
         <path d="M511 292v-52" fill="none" stroke={INK} strokeOpacity="0.45" strokeWidth="1.25" />
         {/* odtah spalin skrz střechu */}
         <path d="M511 240v-88" fill="none" stroke={INK} strokeOpacity="0.25" strokeWidth="1.25" strokeDasharray="4 5" />
 
-        {/* 3 — klimatizace: vnitřní a venkovní jednotka */}
+        {/* 3: klimatizace, vnitřní a venkovní jednotka */}
         <rect x="104" y="192" width="72" height="18" fill="none" stroke={COOL} strokeWidth="2" />
         <motion.path
           d="M140 214v34"
@@ -110,7 +110,7 @@ export function DumSchema({ className }: { className?: string }) {
           {...draw(0.7)}
         />
 
-        {/* 4 — rekuperace: jednotka v podkroví a rozvody v podhledu */}
+        {/* 4: rekuperace, jednotka v podkroví a rozvody v podhledu */}
         <rect x="286" y="96" width="74" height="46" fill="none" stroke={COOL} strokeWidth="2" />
         <motion.path
           d="M286 119H150v62M360 119h136v62"
@@ -150,17 +150,20 @@ export function DumSchema({ className }: { className?: string }) {
         ))}
       </svg>
 
-      <figcaption className="mt-6 grid grid-cols-2 gap-x-6 gap-y-3 border-t border-line pt-5 sm:grid-cols-4">
+      <figcaption className="mt-6 grid grid-cols-2 gap-x-4 gap-y-3 border-t border-line pt-5 sm:grid-cols-4">
         {schemaLegend.map((item) => (
-          <div key={item.n} className="flex items-start gap-2.5">
+          <div key={item.n} className="flex items-center gap-2.5">
             <span
               className={cn(
-                'mt-[3px] h-2.5 w-2.5 shrink-0',
+                'flex h-[18px] w-[18px] shrink-0 items-center justify-center font-mono text-[10px] text-white',
                 item.branch === 'teplo' ? 'bg-signal' : 'bg-steel',
               )}
-            />
-            <span className="font-mono text-[11px] uppercase leading-[1.5] tracking-rail text-ink-muted">
-              {item.n} — {item.label}
+              aria-hidden
+            >
+              {item.n}
+            </span>
+            <span className="whitespace-nowrap font-mono text-[10px] uppercase tracking-[0.12em] text-ink-muted">
+              {item.label}
             </span>
           </div>
         ))}
