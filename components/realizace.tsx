@@ -102,25 +102,30 @@ export function Realizace() {
               </Reveal>
             ) : null}
 
-            <RevealGroup className="mt-10 grid gap-px bg-line-strong sm:grid-cols-2 lg:grid-cols-3">
+            {/* Sloupcová sazba, ne pevný ořez: telefonní snímky na výšku by se
+                ve 4:3 uřízly přesně tam, kde je ta namontovaná věc. */}
+            <RevealGroup className="mt-12 columns-1 gap-5 sm:columns-2 lg:columns-3">
               {shown.map((photo, i) => (
-                <RevealItem key={photo.src} className="bg-paper">
+                <RevealItem key={photo.src} className="mb-5 break-inside-avoid">
                   <button
                     type="button"
                     onClick={() => setOpen(i)}
                     className="group/photo block w-full text-left"
                   >
-                    <span className="relative block aspect-[4/3] overflow-hidden bg-paper-deep">
+                    <span
+                      className="relative block w-full overflow-hidden border border-line bg-paper-deep"
+                      style={{ aspectRatio: `${photo.w} / ${photo.h}` }}
+                    >
                       <Image
                         src={photo.src}
                         alt={photo.alt}
                         fill
-                        sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                        sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 92vw"
                         className="object-cover"
                       />
-                      <span className="absolute inset-0 bg-ink/0 transition-colors duration-300 group-hover/photo:bg-ink/15" />
+                      <span className="absolute inset-0 bg-ink/0 transition-colors duration-300 group-hover/photo:bg-ink/10" />
                     </span>
-                    <span className="block px-5 py-4 font-mono text-[11px] uppercase tracking-rail text-ink-muted">
+                    <span className="mt-3 block border-t border-line pt-3 font-mono text-[11px] uppercase tracking-rail text-ink-muted">
                       {photo.caption}
                     </span>
                   </button>

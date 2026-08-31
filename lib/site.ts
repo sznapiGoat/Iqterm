@@ -223,14 +223,84 @@ export type Photo = {
 };
 
 /** w/h jsou povinné, drží layout bez skoků. Zjisti je skriptem, ne odhadem. */
-export const photos: Photo[] = [];
+export const photos: Photo[] = [
+  {
+    src: '/fotky/venkovni-jednotka-konzole.webp',
+    alt: 'Venkovní jednotka Ariston na ocelové konzoli u staré cihlové stěny, izolované potrubí svedené obloukem do zdi.',
+    caption: 'Venkovní jednotka na konzoli',
+    group: 'vse',
+    w: 446,
+    h: 700,
+  },
+  {
+    src: '/fotky/venkovni-jednotka-na-ramu.webp',
+    alt: 'Venkovní jednotka postavená na pozinkovaném rámu u hrubé stavby z cihelných bloků, potrubí vedené k základu.',
+    caption: 'Venkovní jednotka na rámu',
+    group: 'vse',
+    w: 384,
+    h: 384,
+  },
+  {
+    src: '/fotky/plynovy-kotel-rozvody.webp',
+    alt: 'Nástěnný plynový kotel v rozestavěném domě s napojenými měděnými rozvody a uzávěry pod ním.',
+    caption: 'Nástěnný plynový kotel',
+    group: 'vse',
+    w: 450,
+    h: 450,
+  },
+  {
+    src: '/fotky/kotelna-zasobnik-akumulace.webp',
+    alt: 'Technická místnost se zásobníkovým ohřívačem, dvěma expanzními nádobami a černou akumulační nádrží.',
+    caption: 'Zásobník a akumulace',
+    group: 'vse',
+    w: 450,
+    h: 420,
+  },
+  {
+    src: '/fotky/rozvody-vzt-dve-vetve.webp',
+    alt: 'Dvě větve ohebného hliníkového potrubí vedené od jednotky pod stropem technické místnosti, vedle modrá hadice.',
+    caption: 'Rozvody větrání, dvě větve',
+    group: 'vse',
+    w: 523,
+    h: 700,
+  },
+  {
+    src: '/fotky/vzt-potrubi-jednotka.webp',
+    alt: 'Ohebné vzduchotechnické potrubí svedené ke stěnové jednotce s ovládacím panelem.',
+    caption: 'Potrubí u jednotky',
+    group: 'vse',
+    w: 450,
+    h: 450,
+  },
+  {
+    src: '/fotky/stoupacka-vzt-v-rohu.webp',
+    alt: 'Svislá stoupačka vzduchotechnického potrubí vedená v rohu místnosti od podlahy ke stropu.',
+    caption: 'Stoupačka v rohu místnosti',
+    group: 'vse',
+    w: 523,
+    h: 700,
+  },
+  {
+    src: '/fotky/odtah-v-podkrovi.webp',
+    alt: 'Bílé plastové potrubí odtahu vedené mezi krokvemi v zatepleném podkroví, s revizním kusem a objímkou.',
+    caption: 'Odtah vedený podkrovím',
+    group: 'vse',
+    w: 960,
+    h: 960,
+  },
+  {
+    src: '/fotky/vyusteni-nad-strechou.webp',
+    alt: 'Vyústění odtahu s hlavicí vedle zděného komína nad pálenou střešní krytinou.',
+    caption: 'Vyústění nad střechou',
+    group: 'vse',
+    w: 450,
+    h: 450,
+  },
+];
 
+/** Filtr má smysl teprve zhruba od dvanácti fotek, do té doby jen překáží. */
 export const photoGroups: Array<{ id: string; label: string }> = [
   { id: 'vse', label: 'Vše' },
-  { id: 'topeni', label: 'Topení' },
-  { id: 'kotelny', label: 'Kotelny' },
-  { id: 'klima', label: 'Klimatizace' },
-  { id: 'rekuperace', label: 'Rekuperace' },
 ];
 
 export type PriceGroup = {
@@ -295,7 +365,7 @@ export const sections = {
   realizace: {
     label: 'Realizace',
     title: 'Hotové zakázky z Ostravy a okolí',
-    lead: 'Fotky z dokončených montáží: kotelny, podlahovky, klimatizace i rozvody rekuperace.',
+    lead: 'Snímky z montáží: venkovní jednotky, kotelny a rozvody větrání. Fotíme je průběžně na stavbě, ne v ateliéru.',
     leadPrazdno: 'Fotky z dokončených montáží doplňujeme. Zatím je tady vidět, co na nich bude.',
     prazdnyRamecek: 'Místo pro fotku',
   },
