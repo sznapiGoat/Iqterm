@@ -27,8 +27,18 @@ const mono = JetBrains_Mono({
 const description =
   'Montáže vytápění, klimatizací, tepelných čerpadel a rekuperace v Ostravě. Podlahovka, kotle, servis i povinné prohlídky. IQ Termo mountings s.r.o., tel. 703 316 853.';
 
+/**
+ * Na Vercelu se adresa vezme z prostředí, aby náhled odkazu ukazoval na skutečnou
+ * doménu i před tím, než se přesměruje iqterm.cz. Lokálně padá zpět na site.url.
+ */
+const base =
+  process.env.NEXT_PUBLIC_SITE_URL ??
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : site.url);
+
 export const metadata: Metadata = {
-  metadataBase: new URL(site.url),
+  metadataBase: new URL(base),
   title: {
     default: 'Vytápění, klimatizace a rekuperace Ostrava | IQ Termo mountings',
     template: `%s | ${site.name}`,
@@ -44,12 +54,26 @@ export const metadata: Metadata = {
     'servis klimatizace',
   ],
   openGraph: {
-    title: site.name,
+    title: 'Vytápění, klimatizace a rekuperace Ostrava',
     description,
-    url: site.url,
+    url: base,
     siteName: site.name,
     locale: 'cs_CZ',
     type: 'website',
+    images: [
+      {
+        url: '/og.png',
+        width: 1200,
+        height: 630,
+        alt: 'IQ Termo mountings: teplo a čerstvý vzduch v jednom domě, telefon 703 316 853.',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Vytápění, klimatizace a rekuperace Ostrava',
+    description,
+    images: ['/og.png'],
   },
   alternates: { canonical: '/' },
 };
@@ -64,7 +88,7 @@ const jsonLd = {
   name: site.name,
   telephone: site.phoneHref,
   email: site.email,
-  url: site.url,
+  url: base,
   description,
   address: {
     '@type': 'PostalAddress',
