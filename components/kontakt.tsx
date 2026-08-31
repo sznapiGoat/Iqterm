@@ -1,7 +1,7 @@
 'use client';
 
 import * as React from 'react';
-import { Phone, Mail, MapPin, Clock } from 'lucide-react';
+import { Phone, Mail, MapPin } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Reveal } from '@/components/ui/reveal';
 import { SectionHead } from '@/components/section';
@@ -65,25 +65,14 @@ export function Kontakt() {
               </span>
             </a>
 
-            <div className="grid gap-7 pt-7 sm:grid-cols-2">
-              <div>
-                <span className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-rail text-paper/50">
-                  <MapPin className="h-3.5 w-3.5" aria-hidden />
-                  {sections.kontakt.kdeLabel}
-                </span>
-                <p className="mt-3 text-[15px] leading-relaxed text-paper/70">
-                  {sections.kontakt.kde}
-                </p>
-              </div>
-              <div>
-                <span className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-rail text-paper/50">
-                  <Clock className="h-3.5 w-3.5" aria-hidden />
-                  {sections.kontakt.kdyLabel}
-                </span>
-                <p className="mt-3 text-[15px] leading-relaxed text-paper/70">
-                  {sections.kontakt.kdy}
-                </p>
-              </div>
+            <div className="pt-7">
+              <span className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-rail text-paper/50">
+                <MapPin className="h-3.5 w-3.5" aria-hidden />
+                {sections.kontakt.kdeLabel}
+              </span>
+              <p className="mt-3 text-[15px] leading-relaxed text-paper/70">
+                {sections.kontakt.kde}
+              </p>
             </div>
           </Reveal>
 

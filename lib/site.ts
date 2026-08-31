@@ -3,7 +3,10 @@
  * berou ho odsud, aby se dal upravit na jednom místě.
  *
  * TODO od klienta (dokud tam nebude, drží to zástupné hodnoty):
- *   - IČO, DIČ, sídlo firmy
+ *   - IČO, DIČ, přesné sídlo firmy
+ *   - do jaké vzdálenosti jezdí (pole „Působnost" v identity)
+ *   - provozní doba a jestli je prohlídka na místě zdarma
+ *   - jestli platí cenová nabídka po nějakou dobu
  *   - rok založení / kolik let v oboru
  *   - značky, se kterými dělá (Daikin, Vaillant, Zehnder…)
  *   - osvědčení: certifikát na F-plyny, plynařské oprávnění, revize
@@ -19,7 +22,7 @@ export const site = {
   email: 'iqtermomontaze@gmail.com',
   url: 'https://iqterm.cz',
   city: 'Ostrava',
-  area: 'Ostrava a Moravskoslezský kraj',
+  area: 'Ostrava a okolí',
   facebook: 'https://www.facebook.com/profile.php?id=61576195150253',
   instagram: 'https://www.instagram.com/iqtermomountings/',
 } as const;
@@ -29,7 +32,7 @@ export const identity: Array<{ label: string; value: string }> = [
   { label: 'Právní forma', value: 'společnost s ručením omezeným' },
   { label: 'IČO', value: '' },
   { label: 'Sídlo', value: 'Moravská Ostrava a Přívoz' },
-  { label: 'Působnost', value: 'Ostrava a okolí do 50 km' },
+  { label: 'Působnost', value: '' },
   { label: 'Záruka na montáž', value: '' },
 ];
 
@@ -159,11 +162,11 @@ export const services: Service[] = [
 export const servis = {
   label: 'Po montáži',
   title: 'Servis a povinné prohlídky',
-  lead: 'Co namontujeme, to i servisujeme. A hlídáme lhůty, na které se běžně zapomíná.',
+  lead: 'Co namontujeme, to i servisujeme. Klimatizace a tepelná čerpadla navíc potřebují pravidelnou prohlídku, aby držely výkon.',
   items: [
     {
       title: 'Záruční a pozáruční servis',
-      text: 'Na to, co jsme montovali, jezdíme i po záruce. Náhradní díly řešíme přímo s dodavatelem.',
+      text: 'Na to, co jsme montovali, jezdíme i po záruce.',
     },
     {
       title: 'Servisní prohlídka klimatizace',
@@ -175,7 +178,7 @@ export const servis = {
     },
     {
       title: 'Kontrola těsnosti chladiva',
-      text: 'U zařízení nad zákonnou hranicí náplně je pravidelná kontrola těsnosti povinná. Vedeme k ní záznamy.',
+      text: 'U zařízení nad zákonnou hranicí náplně chladiva je pravidelná kontrola těsnosti povinná ze zákona.',
     },
   ],
 };
@@ -184,32 +187,32 @@ export const process: Array<{ step: string; title: string; text: string }> = [
   {
     step: '01',
     title: 'Telefon nebo zpráva',
-    text: 'Řeknete, o jaký dům jde a co potřebujete. Většina se dá odhadnout hned po telefonu.',
+    text: 'Řeknete, o jaký dům jde a co potřebujete.',
   },
   {
     step: '02',
     title: 'Prohlídka na místě',
-    text: 'Přijedeme se podívat, změříme, co je potřeba, a probereme varianty. V Ostravě a okolí bez poplatku.',
+    text: 'Přijedeme se podívat, změříme, co je potřeba, a probereme varianty.',
   },
   {
     step: '03',
     title: 'Nabídka po položkách',
-    text: 'Písemná nabídka rozepsaná na materiál, práci a termín. Platí, dokud ji nezměníte vy.',
+    text: 'Písemná nabídka rozepsaná na materiál, práci a termín.',
   },
   {
     step: '04',
     title: 'Montáž',
-    text: 'Domluvený termín, po sobě se uklízí. U rozestavěných domů se koordinujeme s ostatními řemesly.',
+    text: 'U rozestavěných domů se montáž koordinuje s ostatními řemesly.',
   },
   {
     step: '05',
     title: 'Zkoušky a předání',
-    text: 'Tlaková zkouška, zaregulování, zaškolení obsluhy a papíry: protokoly, záruční listy, revize.',
+    text: 'Tlaková zkouška, zaregulování a předání dokladů: protokoly, záruční listy, revize.',
   },
   {
     step: '06',
     title: 'Servis',
-    text: 'Ozveme se před další sezónou. Prohlídky a lhůty si hlídáme za vás.',
+    text: 'Záruční i pozáruční servis a pravidelné prohlídky.',
   },
 ];
 
@@ -327,8 +330,8 @@ export const priceFactors: Array<{ title: string; text: string }> = [
     text: 'Skrytě ve stěně a v podhledu je dražší než v liště. Nejlevnější je rozhodnout o tom před omítkami.',
   },
   {
-    title: 'Termín',
-    text: 'Klimatizace montovaná v květnu je levnější a rychlejší než ta v půlce července.',
+    title: 'Rozsah dodávky',
+    text: 'Jiná částka je za samotnou montáž, když si techniku pořídíte sami, a jiná za dodávku i s montáží.',
   },
 ];
 
@@ -339,7 +342,7 @@ export const hero = {
   titleB: 'v jednom domě',
   lead: 'Montujeme vytápění, klimatizace, tepelná čerpadla a řízené větrání s rekuperací pro rodinné a bytové domy i pro provozovny. Jeden dodavatel na topení i vzduch znamená, že se systémy neperou mezi sebou.',
   ctaSecondary: 'Co montujeme',
-  notes: ['Prohlídka na místě bez poplatku'],
+  notes: [],
 };
 
 /** Legenda k řezu domem v hero sekci. Čísla odpovídají kresbě. */
@@ -381,18 +384,16 @@ export const sections = {
     nazevLabel: 'Název',
     siteLabel: 'Průběžně z montáží',
     title: 'Než někoho pustíte do domu, chcete vědět, kdo to je',
-    lead: 'Proto je tady na jednom místě všechno, co si jde ověřit: údaje o firmě i to, co po montáži zůstane na papíře.',
+    lead: 'Údaje o firmě na jednom místě a přehled dokladů, které ke správně odvedené montáži patří.',
   },
   kontakt: {
     label: 'Kontakt',
     title: 'Nejrychlejší je telefon',
-    lead: 'Bereme ho i z lešení. Když se nedovoláte, jsme v hluku a voláme zpátky.',
+    lead: 'Když se nedovoláte, jsme na montáži v hluku. Zkuste to za chvíli nebo napište.',
     formLabel: 'Nebo napište',
     formLead: 'Vyplňte, co potřebujete, a odešlete. Otevře se vám e-mail s předvyplněnou zprávou, nic se nikam neukládá.',
     kdeLabel: 'Kde jezdíme',
-    kde: 'Ostrava a Moravskoslezský kraj. Dál po domluvě, u větších zakázek bez problému.',
-    kdyLabel: 'Kdy volat',
-    kdy: 'Po–Pá 7:00–18:00. O víkendu pište, ozveme se v pondělí.',
+    kde: 'Ostrava a okolí.',
   },
 };
 
@@ -404,7 +405,7 @@ export const doklady: Array<{ id: string; title: string; text: string }> = [
   {
     id: 'nabidka',
     title: 'Nabídka po položkách',
-    text: 'Materiál a práce rozepsané zvlášť. Vidíte, za co platíte, a dá se to porovnat s konkurencí.',
+    text: 'Materiál a práce rozepsané zvlášť, aby se nabídka dala porovnat s konkurencí.',
   },
   {
     id: 'protokoly',
@@ -414,12 +415,12 @@ export const doklady: Array<{ id: string; title: string; text: string }> = [
   {
     id: 'zaruka',
     title: 'Záruční list a návody',
-    text: 'Papíry od výrobce i od nás, zaškolení obsluhy na místě. Ne odkaz na PDF někde na webu.',
+    text: 'Záruční list a návody od výrobce dostanete na papíře při předání.',
   },
   {
     id: 'faktura',
     title: 'Faktura od firmy',
-    text: 'Fakturuje s.r.o. se sídlem v Ostravě, ne anonymní parta. Doklad je součástí předání.',
+    text: 'Fakturuje společnost s ručením omezeným se sídlem v Ostravě, ne anonymní parta.',
   },
 ];
 
