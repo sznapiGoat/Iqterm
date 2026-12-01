@@ -1,14 +1,11 @@
 'use client';
 
+import * as React from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { schemaLegend } from '@/lib/site';
 import { cn } from '@/lib/utils';
 
 const EASE = [0.22, 1, 0.36, 1] as const;
-
-const WARM = '#C4421F';
-const COOL = '#215C7B';
-const INK = '#0E1216';
 
 /** Serpentina podlahové smyčky: 9 oblouků mezi příčkou a obvodovou zdí. */
 const SMYCKY = (() => {
@@ -25,12 +22,21 @@ const SMYCKY = (() => {
   return d;
 })();
 
+const MARKERS: Record<string, { x: number; y: number }> = {
+  '1': { x: 84, y: 364 },
+  '2': { x: 556, y: 288 },
+  '3': { x: 92, y: 186 },
+  '4': { x: 374, y: 92 },
+};
+
 /**
  * Řez rodinným domem místo hero fotky: čtyři systémy, které firma montuje,
- * na jednom obrázku. Kresba, ne dekorace, čísla odpovídají legendě pod ní.
+ * na jednom obrázku. Najetí na položku legendy (nebo focus) ztlumí ostatní
+ * systémy, klik vede na řádek služby.
  */
 export function DumSchema({ className }: { className?: string }) {
   const reduce = useReducedMotion();
+  const [active, setActive] = React.useState<string | null>(null);
 
   const draw = (delay: number) =>
     reduce
@@ -38,134 +44,143 @@ export function DumSchema({ className }: { className?: string }) {
       : {
           initial: { pathLength: 0 },
           animate: { pathLength: 1 },
-          transition: { duration: 1.4, ease: EASE, delay },
+          transition: { duration: 0.7, ease: EASE, delay },
         };
+
+  /** Ztlumí systém, když je vybraný jiný. */
+  const dim = (n: string) =>
+    cn(
+      'transition-opacity duration-150',
+      active && active !== n ? 'opacity-20' : 'opacity-100',
+    );
+
+  const marker = (n: string) => (
+    <g>
+      <circle cx={MARKERS[n].x} cy={MARKERS[n].y} r="10" className="fill-ink" />
+      <text
+        x={MARKERS[n].x}
+        y={MARKERS[n].y + 3.5}
+        textAnchor="middle"
+        className="fill-paper font-mono"
+        fontSize="11"
+      >
+        {n}
+      </text>
+    </g>
+  );
 
   return (
     <figure className={className}>
-      <svg
-        viewBox="0 0 640 440"
-        className="w-full"
-        role="img"
-        aria-label="Schematický řez rodinným domem s podlahovým vytápěním, kotelnou, klimatizací a rekuperací."
-      >
-        {/* terén */}
-        <line x1="16" y1="392" x2="624" y2="392" stroke={INK} strokeWidth="1.5" />
-        <g stroke={INK} strokeOpacity="0.28" strokeWidth="1">
-          {Array.from({ length: 39 }).map((_, i) => (
-            <line key={i} x1={18 + i * 16} y1="392" x2={10 + i * 16} y2="404" />
-          ))}
-        </g>
-
-        {/* obrys domu */}
-        <path
-          d="M70 392V168L320 52l250 116v224"
-          fill="none"
-          stroke={INK}
-          strokeWidth="1.75"
-        />
-        {/* stropní deska a podlaha patra */}
-        <line x1="70" y1="272" x2="570" y2="272" stroke={INK} strokeWidth="1.25" />
-        <line x1="70" y1="168" x2="570" y2="168" stroke={INK} strokeWidth="1.25" />
-        {/* příčka technické místnosti */}
-        <line x1="452" y1="272" x2="452" y2="392" stroke={INK} strokeWidth="1.25" />
-
-        {/* 1: podlahové vytápění */}
-        <motion.path
-          d={SMYCKY}
-          fill="none"
-          stroke={WARM}
-          strokeWidth="2.5"
-          strokeLinecap="square"
-          strokeLinejoin="miter"
-          {...draw(0.15)}
-        />
-        <line x1="88" y1="378" x2="440" y2="378" stroke={INK} strokeOpacity="0.35" strokeWidth="1" />
-
-        {/* 2: kotel nebo jiný zdroj tepla v technické místnosti */}
-        <rect x="480" y="292" width="62" height="82" fill="none" stroke={WARM} strokeWidth="2" />
-        <line x1="480" y1="316" x2="542" y2="316" stroke={WARM} strokeWidth="1.25" />
-        <path d="M511 292v-52" fill="none" stroke={INK} strokeOpacity="0.45" strokeWidth="1.25" />
-        {/* odtah spalin skrz střechu */}
-        <path d="M511 240v-88" fill="none" stroke={INK} strokeOpacity="0.25" strokeWidth="1.25" strokeDasharray="4 5" />
-
-        {/* 3: klimatizace, vnitřní a venkovní jednotka */}
-        <rect x="104" y="192" width="72" height="18" fill="none" stroke={COOL} strokeWidth="2" />
-        <motion.path
-          d="M140 214v34"
-          fill="none"
-          stroke={COOL}
-          strokeWidth="1.25"
-          strokeDasharray="3 4"
-          {...draw(0.55)}
-        />
-        <rect x="592" y="330" width="40" height="46" fill="none" stroke={COOL} strokeWidth="2" />
-        <circle cx="612" cy="353" r="13" fill="none" stroke={COOL} strokeWidth="1.25" />
-        <motion.path
-          d="M176 201h120v148h296"
-          fill="none"
-          stroke={COOL}
-          strokeWidth="1.25"
-          strokeDasharray="5 5"
-          {...draw(0.7)}
-        />
-
-        {/* 4: rekuperace, jednotka v podkroví a rozvody v podhledu */}
-        <rect x="286" y="96" width="74" height="46" fill="none" stroke={COOL} strokeWidth="2" />
-        <motion.path
-          d="M286 119H150v62M360 119h136v62"
-          fill="none"
-          stroke={COOL}
-          strokeWidth="2"
-          {...draw(0.9)}
-        />
-        <motion.path
-          d="M150 181h-38M496 181h42"
-          fill="none"
-          stroke={COOL}
-          strokeWidth="2"
-          {...draw(1.1)}
-        />
-
-        {/* číselné odkazy */}
-        {[
-          { n: '1', x: 84, y: 364 },
-          { n: '2', x: 556, y: 288 },
-          { n: '3', x: 92, y: 186 },
-          { n: '4', x: 374, y: 92 },
-        ].map((m) => (
-          <g key={m.n}>
-            <circle cx={m.x} cy={m.y} r="10" fill={INK} />
-            <text
-              x={m.x}
-              y={m.y + 3.5}
-              textAnchor="middle"
-              fill="#F4F3F0"
-              fontSize="11"
-              fontFamily="var(--font-mono), monospace"
-            >
-              {m.n}
-            </text>
+      <div className="plan-grid border border-line-strong bg-paper p-4 sm:p-6">
+        <svg
+          viewBox="0 0 640 440"
+          className="w-full"
+          role="img"
+          aria-label="Schematický řez rodinným domem s podlahovým vytápěním, kotelnou, klimatizací a rekuperací."
+        >
+          {/* terén */}
+          <line x1="16" y1="392" x2="624" y2="392" className="stroke-ink" strokeWidth="1.5" />
+          <g className="stroke-ink" strokeOpacity="0.28" strokeWidth="1">
+            {Array.from({ length: 39 }).map((_, i) => (
+              <line key={i} x1={18 + i * 16} y1="392" x2={10 + i * 16} y2="404" />
+            ))}
           </g>
-        ))}
-      </svg>
 
-      <figcaption className="mt-6 grid grid-cols-2 gap-x-4 gap-y-3 border-t border-line pt-5 sm:grid-cols-4">
+          {/* obrys domu, stropy a příčka technické místnosti */}
+          <g className="stroke-ink" fill="none">
+            <path d="M70 392V168L320 52l250 116v224" strokeWidth="1.75" />
+            <line x1="70" y1="272" x2="570" y2="272" strokeWidth="1.25" />
+            <line x1="70" y1="168" x2="570" y2="168" strokeWidth="1.25" />
+            <line x1="452" y1="272" x2="452" y2="392" strokeWidth="1.25" />
+          </g>
+
+          {/* 1: podlahové vytápění */}
+          <g className={dim('1')}>
+            <motion.path
+              d={SMYCKY}
+              fill="none"
+              className="stroke-signal"
+              strokeWidth="2.5"
+              strokeLinecap="square"
+              strokeLinejoin="miter"
+              {...draw(0.1)}
+            />
+            <line x1="88" y1="378" x2="440" y2="378" className="stroke-ink" strokeOpacity="0.35" strokeWidth="1" />
+            {marker('1')}
+          </g>
+
+          {/* 2: kotel nebo jiný zdroj tepla, odtah spalin skrz střechu */}
+          <g className={dim('2')}>
+            <rect x="480" y="292" width="62" height="82" fill="none" className="stroke-signal" strokeWidth="2" />
+            <line x1="480" y1="316" x2="542" y2="316" className="stroke-signal" strokeWidth="1.25" />
+            <path d="M511 292v-52" fill="none" className="stroke-ink" strokeOpacity="0.45" strokeWidth="1.25" />
+            <path d="M511 240v-88" fill="none" className="stroke-ink" strokeOpacity="0.25" strokeWidth="1.25" strokeDasharray="4 5" />
+            {marker('2')}
+          </g>
+
+          {/* 3: klimatizace, vnitřní a venkovní jednotka */}
+          <g className={dim('3')}>
+            <rect x="104" y="192" width="72" height="18" fill="none" className="stroke-steel" strokeWidth="2" />
+            <motion.path
+              d="M140 214v34"
+              fill="none"
+              className="stroke-steel"
+              strokeWidth="1.25"
+              strokeDasharray="3 4"
+              {...draw(0.25)}
+            />
+            <rect x="592" y="330" width="40" height="46" fill="none" className="stroke-steel" strokeWidth="2" />
+            <circle cx="612" cy="353" r="13" fill="none" className="stroke-steel" strokeWidth="1.25" />
+            <motion.path
+              d="M176 201h120v148h296"
+              fill="none"
+              className="stroke-steel"
+              strokeWidth="1.25"
+              strokeDasharray="5 5"
+              {...draw(0.3)}
+            />
+            {marker('3')}
+          </g>
+
+          {/* 4: rekuperace, jednotka v podkroví a rozvody v podhledu */}
+          <g className={dim('4')}>
+            <rect x="286" y="96" width="74" height="46" fill="none" className="stroke-steel" strokeWidth="2" />
+            <motion.path
+              d="M286 119H150v62M360 119h136v62M150 181h-38M496 181h42"
+              fill="none"
+              className="stroke-steel"
+              strokeWidth="2"
+              {...draw(0.4)}
+            />
+            {marker('4')}
+          </g>
+        </svg>
+      </div>
+
+      <figcaption className="mt-4 grid grid-cols-2 gap-px bg-line sm:grid-cols-4">
         {schemaLegend.map((item) => (
-          <div key={item.n} className="flex items-center gap-2.5">
+          <a
+            key={item.n}
+            href={`#${item.service}`}
+            onMouseEnter={() => setActive(item.n)}
+            onMouseLeave={() => setActive(null)}
+            onFocus={() => setActive(item.n)}
+            onBlur={() => setActive(null)}
+            className="group/leg flex min-h-11 items-center gap-2.5 bg-paper px-3 py-2.5 transition-colors hover:bg-paper-deep"
+          >
             <span
               className={cn(
-                'flex h-[18px] w-[18px] shrink-0 items-center justify-center font-mono text-[10px] text-white',
+                'flex h-5 w-5 shrink-0 items-center justify-center font-mono text-[11px] text-white',
                 item.branch === 'teplo' ? 'bg-signal' : 'bg-steel',
               )}
               aria-hidden
             >
               {item.n}
             </span>
-            <span className="whitespace-nowrap font-mono text-[10px] uppercase tracking-[0.12em] text-ink-muted">
+            <span className="whitespace-nowrap text-[14px] text-ink-soft group-hover/leg:text-ink">
               {item.label}
             </span>
-          </div>
+          </a>
         ))}
       </figcaption>
     </figure>

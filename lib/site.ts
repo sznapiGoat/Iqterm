@@ -10,8 +10,10 @@
  *   - rok založení / kolik let v oboru
  *   - značky, se kterými dělá (Daikin, Vaillant, Zehnder…)
  *   - osvědčení: certifikát na F-plyny, plynařské oprávnění, revize
- *   - fotky z realizací do public/fotky/
+ *   - fotky v plném rozlišení (současné jsou stažené z Facebooku, max. 960 px)
+ *   - fotky podlahovky a radiátorů
  *   - ceny, i orientační
+ *   - logo a barvy firmy
  */
 export const site = {
   name: 'IQ Termo mountings s.r.o.',
@@ -27,7 +29,7 @@ export const site = {
   instagram: 'https://www.instagram.com/iqtermomountings/',
 } as const;
 
-/** Údaje, které web dokládá. Prázdná hodnota se vypíše jako „doplnit“. */
+/** Údaje, které web dokládá. Prázdná hodnota se nevypisuje. */
 export const identity: Array<{ label: string; value: string }> = [
   { label: 'Právní forma', value: 'společnost s ručením omezeným' },
   { label: 'IČO', value: '' },
@@ -41,21 +43,18 @@ export type Branch = 'teplo' | 'vzduch';
 
 export const branches: Array<{
   id: Branch;
-  label: string;
   title: string;
   lead: string;
 }> = [
   {
     id: 'teplo',
-    label: 'Větev 01: teplo',
     title: 'Otopná soustava od zdroje po poslední smyčku',
-    lead: 'Zdroj tepla, rozvody, podlahovka i radiátory. Děláme celek, ne jen výměnu kotle. Proto sedí teplotní spád a soustava nepřetápí.',
+    lead: 'Zdroj tepla, rozvody, podlahovka i radiátory. Když navrhujeme celou soustavu, sedí teplotní spád a dům se nepřetápí.',
   },
   {
     id: 'vzduch',
-    label: 'Větev 02: vzduch',
     title: 'Chlazení a řízené větrání s rekuperací',
-    lead: 'Klimatizace a rekuperace se plánují spolu s topením, ne dodatečně. Rozvody se pak vejdou do podhledu a jednotka není slyšet v ložnici.',
+    lead: 'Klimatizaci a rekuperaci plánujeme spolu s topením. Rozvody se pak vejdou do podhledu a jednotka není slyšet v ložnici.',
   },
 ];
 
@@ -65,8 +64,8 @@ export type Service = {
   title: string;
   lead: string;
   points: string[];
-  photo: string;
-  photoAlt: string;
+  /** Cesta k fotce z `photos`. Fotka se pak v galerii neopakuje. */
+  photo?: string;
   /** Co má být na fotce, dokud fotka není. Slouží i jako soupis pro klienta. */
   shot: string;
 };
@@ -82,8 +81,6 @@ export const services: Service[] = [
       'rozdělovač s průtokoměry a hlavicemi po místnostech',
       'tlaková zkouška před zalitím, protokol k předání',
     ],
-    photo: '',
-    photoAlt: '',
     shot: 'Natažené smyčky podlahovky před zálivkou, ideálně s rozdělovačem v záběru.',
   },
   {
@@ -96,8 +93,6 @@ export const services: Service[] = [
       'rozvody v drážkách nebo v podlaze, po dohodě s ostatními profesemi',
       'napuštění, odvzdušnění a zaregulování soustavy',
     ],
-    photo: '',
-    photoAlt: '',
     shot: 'Hotový radiátor s čistým napojením, nebo rozvody v drážce před zazděním.',
   },
   {
@@ -110,22 +105,20 @@ export const services: Service[] = [
       'elektrokotel jako záloha nebo hlavní zdroj v úsporném domě',
       'kotel na tuhá paliva včetně akumulační nádoby',
     ],
-    photo: '',
-    photoAlt: '',
+    photo: '/fotky/plynovy-kotel-rozvody.webp',
     shot: 'Kotelna po dokončení: kotel, čerpadlová skupina, srovnané rozvody.',
   },
   {
     id: 'tepelna-cerpadla',
     branch: 'vzduch',
     title: 'Tepelná čerpadla',
-    lead: 'Vzduch-voda pro rodinné domy. Návrh podle skutečné tepelné ztráty, ne podle katalogového čísla.',
+    lead: 'Vzduch-voda pro rodinné domy. Výkon navrhujeme podle tepelné ztráty domu.',
     points: [
-      'venkovní jednotka na tichém místě, ne pod okno ložnice',
+      'venkovní jednotka mimo okna ložnic',
       'napojení na stávající soustavu i na novou podlahovku',
       'doladění ekvitermní křivky po prvním topném období',
     ],
-    photo: '',
-    photoAlt: '',
+    photo: '/fotky/venkovni-jednotka-na-ramu.webp',
     shot: 'Venkovní jednotka na konzole s čistě vedeným potrubím a odvodem kondenzátu.',
   },
   {
@@ -138,9 +131,8 @@ export const services: Service[] = [
       'trasy chladiva v liště nebo skrytě ve stěně',
       'vakuování, tlaková zkouška a protokol o uvedení do provozu',
     ],
-    photo: '',
-    photoAlt: '',
-    shot: 'Vnitřní jednotka na stěně v hotovém interiéru, ne v rozestavěném prostoru.',
+    photo: '/fotky/venkovni-jednotka-konzole.webp',
+    shot: 'Vnitřní jednotka na stěně v hotovém interiéru.',
   },
   {
     id: 'rekuperace',
@@ -152,33 +144,36 @@ export const services: Service[] = [
       'jednotka v technické místnosti, s odvodem kondenzátu',
       'zaregulování průtoků a měření po dokončení',
     ],
-    photo: '',
-    photoAlt: '',
+    photo: '/fotky/rozvody-vzt-dve-vetve.webp',
     shot: 'Rozvody rekuperace v podhledu před zaklopením, nejvíc vypovídající záběr.',
   },
 ];
 
 /** Servis je samostatná sekce, ne služba mezi ostatními. */
 export const servis = {
-  label: 'Po montáži',
   title: 'Servis a povinné prohlídky',
   lead: 'Co namontujeme, to i servisujeme. Klimatizace a tepelná čerpadla navíc potřebují pravidelnou prohlídku, aby držely výkon.',
+  cols: { what: 'Co', often: 'Jak často', why: 'Co se dělá' },
   items: [
     {
       title: 'Záruční a pozáruční servis',
+      often: 'když je potřeba',
       text: 'Na to, co jsme montovali, jezdíme i po záruce.',
     },
     {
       title: 'Servisní prohlídka klimatizace',
-      text: 'Jednou ročně: vyčištění výparníku a filtrů, kontrola množství chladiva, odtok kondenzátu. Bez toho klesá výkon a roste spotřeba.',
+      often: '1× ročně',
+      text: 'Vyčištění výparníku a filtrů, kontrola množství chladiva, odtok kondenzátu. Bez toho klesá výkon a roste spotřeba.',
     },
     {
       title: 'Prohlídka tepelného čerpadla',
-      text: 'Kontrola chladivového okruhu, tlaků, expanzní nádoby a nastavení regulace před topnou sezónou.',
+      often: 'před topnou sezónou',
+      text: 'Kontrola chladivového okruhu, tlaků, expanzní nádoby a nastavení regulace.',
     },
     {
       title: 'Kontrola těsnosti chladiva',
-      text: 'U zařízení nad zákonnou hranicí náplně chladiva je pravidelná kontrola těsnosti povinná ze zákona.',
+      often: 'podle náplně, ze zákona',
+      text: 'U zařízení nad zákonnou hranicí náplně chladiva je pravidelná kontrola těsnosti povinná.',
     },
   ],
 };
@@ -252,6 +247,22 @@ export const photos: Photo[] = [
     h: 450,
   },
   {
+    src: '/fotky/odtah-v-podkrovi.webp',
+    alt: 'Bílé plastové potrubí odtahu vedené mezi krokvemi v zatepleném podkroví, s revizním kusem a objímkou.',
+    caption: 'Odtah spalin vedený podkrovím',
+    group: 'vse',
+    w: 960,
+    h: 960,
+  },
+  {
+    src: '/fotky/vyusteni-nad-strechou.webp',
+    alt: 'Vyústění odtahu s hlavicí vedle zděného komína nad pálenou střešní krytinou.',
+    caption: 'Vyústění odtahu nad střechou',
+    group: 'vse',
+    w: 450,
+    h: 450,
+  },
+  {
     src: '/fotky/kotelna-zasobnik-akumulace.webp',
     alt: 'Technická místnost se zásobníkovým ohřívačem, dvěma expanzními nádobami a černou akumulační nádrží.',
     caption: 'Zásobník a akumulace',
@@ -268,6 +279,14 @@ export const photos: Photo[] = [
     h: 700,
   },
   {
+    src: '/fotky/stoupacka-vzt-v-rohu.webp',
+    alt: 'Svislá stoupačka vzduchotechnického potrubí vedená v rohu místnosti od podlahy ke stropu.',
+    caption: 'Stoupačka větrání v rohu místnosti',
+    group: 'vse',
+    w: 523,
+    h: 700,
+  },
+  {
     src: '/fotky/vzt-potrubi-jednotka.webp',
     alt: 'Ohebné vzduchotechnické potrubí svedené ke stěnové jednotce s ovládacím panelem.',
     caption: 'Potrubí u jednotky',
@@ -275,31 +294,12 @@ export const photos: Photo[] = [
     w: 450,
     h: 450,
   },
-  {
-    src: '/fotky/stoupacka-vzt-v-rohu.webp',
-    alt: 'Svislá stoupačka vzduchotechnického potrubí vedená v rohu místnosti od podlahy ke stropu.',
-    caption: 'Stoupačka v rohu místnosti',
-    group: 'vse',
-    w: 523,
-    h: 700,
-  },
-  {
-    src: '/fotky/odtah-v-podkrovi.webp',
-    alt: 'Bílé plastové potrubí odtahu vedené mezi krokvemi v zatepleném podkroví, s revizním kusem a objímkou.',
-    caption: 'Odtah vedený podkrovím',
-    group: 'vse',
-    w: 960,
-    h: 960,
-  },
-  {
-    src: '/fotky/vyusteni-nad-strechou.webp',
-    alt: 'Vyústění odtahu s hlavicí vedle zděného komína nad pálenou střešní krytinou.',
-    caption: 'Vyústění nad střechou',
-    group: 'vse',
-    w: 450,
-    h: 450,
-  },
 ];
+
+/** Fotky, které nejsou u žádné služby. Ty, co jsou, by se v galerii opakovaly. */
+export const galleryPhotos = photos.filter(
+  (p) => !services.some((s) => s.photo === p.src),
+);
 
 /** Filtr má smysl teprve zhruba od dvanácti fotek, do té doby jen překáží. */
 export const photoGroups: Array<{ id: string; label: string }> = [
@@ -335,72 +335,84 @@ export const priceFactors: Array<{ title: string; text: string }> = [
   },
 ];
 
-/** Texty hero sekce. */
+/** Texty hero sekce. H1 nese obor a místo, kvůli lidem i vyhledávání. */
 export const hero = {
-  label: 'Ostrava a okolí · od zdroje po výdech',
-  titleA: 'Teplo a čerstvý vzduch',
-  titleB: 'v jednom domě',
-  lead: 'Montujeme vytápění, klimatizace, tepelná čerpadla a řízené větrání s rekuperací pro rodinné a bytové domy i pro provozovny. Jeden dodavatel na topení i vzduch znamená, že se systémy neperou mezi sebou.',
+  title: 'Topení, klimatizace a rekuperace v Ostravě',
+  lead: 'Podlahovka, kotle, tepelná čerpadla, klimatizace a rekuperace. Topení i vzduchotechniku navrhujeme naráz, aby si rozvody v domě nepřekážely.',
   ctaSecondary: 'Co montujeme',
-  notes: [],
 };
 
-/** Legenda k řezu domem v hero sekci. Čísla odpovídají kresbě. */
-export const schemaLegend: Array<{ n: string; label: string; branch: Branch }> = [
-  { n: '1', label: 'Podlahovka', branch: 'teplo' },
-  { n: '2', label: 'Zdroj tepla', branch: 'teplo' },
-  { n: '3', label: 'Klimatizace', branch: 'vzduch' },
-  { n: '4', label: 'Rekuperace', branch: 'vzduch' },
+/** Legenda k řezu domem v hero sekci. Čísla odpovídají kresbě, `service` je kotva řádku služby. */
+export const schemaLegend: Array<{
+  n: string;
+  label: string;
+  branch: Branch;
+  service: string;
+}> = [
+  { n: '1', label: 'Podlahovka', branch: 'teplo', service: 'podlahove-vytapeni' },
+  { n: '2', label: 'Zdroj tepla', branch: 'teplo', service: 'zdroje-tepla' },
+  { n: '3', label: 'Klimatizace', branch: 'vzduch', service: 'klimatizace' },
+  { n: '4', label: 'Rekuperace', branch: 'vzduch', service: 'rekuperace' },
 ];
 
-/** Hlavičky sekcí: štítek, nadpis, lead. */
+/** Hlavičky sekcí. Štítky nad nadpisy nejsou schválně, nadpis stačí. */
 export const sections = {
   sluzby: {
-    label: 'Co montujeme',
-    title: 'Dvě větve, které se v domě potkávají',
+    title: 'Topení, chlazení a větrání od jedné firmy',
     lead: 'Topení a vzduchotechnika se obvykle dělají zvlášť a pak se hádají o místo v podhledu. Děláme obojí, takže se rozvody rozvrhnou naráz.',
   },
   postup: {
-    label: 'Jak to probíhá',
     title: 'Od telefonu po první topnou sezónu',
     lead: 'Šest kroků, které u každé zakázky proběhnou stejně. Vždycky víte, co bude dál a kdy.',
   },
   realizace: {
-    label: 'Realizace',
-    title: 'Hotové zakázky z Ostravy a okolí',
-    lead: 'Snímky z montáží: venkovní jednotky, kotelny a rozvody větrání. Fotíme je průběžně na stavbě, ne v ateliéru.',
+    title: 'Další zakázky z Ostravy a okolí',
+    lead: 'Odtahy spalin, kotelna a rozvody větrání. Fotky ke kotli, jednotkám a rekuperaci jsou u služeb výš.',
     leadPrazdno: 'Fotky z dokončených montáží doplňujeme. Zatím je tady vidět, co na nich bude.',
     prazdnyRamecek: 'Místo pro fotku',
+    zavrit: 'Zavřít',
+    predchozi: 'Předchozí fotka',
+    dalsi: 'Další fotka',
   },
   cenik: {
-    label: 'Ceník',
-    title: 'Cena se počítá z domu, ne z ceníku',
-    lead: 'Paušální ceny za montáž topení nebo klimatizace jsou vždycky buď nadsazené, nebo se pak doúčtovávají. Nabídku děláme na konkrétní dům a rozepisujeme ji po položkách.',
+    title: 'Cenu počítáme pro konkrétní dům',
+    lead: 'Paušální cenu za montáž topení nebo klimatizace bez prohlídky neřekneme. Nabídku připravíme pro váš dům a rozepíšeme ji po položkách.',
     vyzva: 'Zavolejte a řekněte, o jaký dům jde. Orientační rozpětí uslyšíte rovnou po telefonu, přesnou nabídku pošleme po prohlídce.',
+    faktoryTitle: 'Z čeho se cena skládá',
   },
   firma: {
-    label: 'Kdo montuje',
     udajeLabel: 'Údaje o firmě',
     nazevLabel: 'Název',
     siteLabel: 'Průběžně z montáží',
+    dokladyTitle: 'Co dostanete na papíře',
     title: 'Než někoho pustíte do domu, chcete vědět, kdo to je',
     lead: 'Údaje o firmě na jednom místě a přehled dokladů, které ke správně odvedené montáži patří.',
   },
   kontakt: {
-    label: 'Kontakt',
     title: 'Nejrychlejší je telefon',
     lead: 'Když se nedovoláte, jsme na montáži v hluku. Zkuste to za chvíli nebo napište.',
+    telefonLabel: 'Telefon',
+    emailLabel: 'E-mail',
     formLabel: 'Nebo napište',
     formLead: 'Vyplňte, co potřebujete, a odešlete. Otevře se vám e-mail s předvyplněnou zprávou, nic se nikam neukládá.',
+    pole: {
+      jmeno: 'Jméno',
+      kontakt: 'Telefon nebo e-mail',
+      zprava: 'O jaký dům jde a co potřebujete',
+    },
+    odeslat: 'Odeslat poptávku',
+    povinne: 'Všechna tři pole jsou povinná.',
+    odeslano: 'Otevřel se vám e-mailový program s předvyplněnou zprávou. Když se neotevřel, napište přímo na',
+    predmet: 'Poptávka z webu',
     kdeLabel: 'Kde jezdíme',
     kde: 'Ostrava a okolí.',
   },
 };
 
-/** Co zákazník dostane na papíře. Ikona se páruje v components/firma.tsx. */
 export const footerLead =
   'montáže vytápění, chlazení a řízeného větrání v Ostravě a okolí.';
 
+/** Co zákazník dostane na papíře. */
 export const doklady: Array<{ id: string; title: string; text: string }> = [
   {
     id: 'nabidka',
@@ -420,15 +432,23 @@ export const doklady: Array<{ id: string; title: string; text: string }> = [
   {
     id: 'faktura',
     title: 'Faktura od firmy',
-    text: 'Fakturuje společnost s ručením omezeným se sídlem v Ostravě, ne anonymní parta.',
+    text: 'Fakturuje společnost s ručením omezeným se sídlem v Ostravě.',
   },
 ];
 
+/** Popisky navigací pro čtečky obrazovky, ať se dají rozlišit. */
+export const navLabels = {
+  hlavni: 'Hlavní navigace',
+  mobil: 'Menu',
+  paticka: 'Odkazy v patičce',
+};
+
+/** Pořadí odpovídá pořadí sekcí na stránce. */
 export const nav = [
   { href: '#sluzby', label: 'Služby' },
-  { href: '#servis', label: 'Servis' },
-  { href: '#postup', label: 'Jak to probíhá' },
   { href: '#realizace', label: 'Realizace' },
+  { href: '#postup', label: 'Jak to probíhá' },
+  { href: '#servis', label: 'Servis' },
   { href: '#cenik', label: 'Ceník' },
   { href: '#kontakt', label: 'Kontakt' },
 ];

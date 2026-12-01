@@ -8,12 +8,13 @@ import { SectionHead } from '@/components/section';
 import { sections, site } from '@/lib/site';
 
 const pole =
-  'w-full rounded-none border border-line-strong bg-paper px-4 py-3 text-[15px] text-ink outline-none transition-colors placeholder:text-ink-muted/70 focus:border-ink';
+  'w-full rounded-none border border-line-strong bg-paper px-4 py-3 text-[16px] text-ink outline-none transition-colors focus:border-ink';
 
 export function Kontakt() {
   const [jmeno, setJmeno] = React.useState('');
   const [kontakt, setKontakt] = React.useState('');
   const [zprava, setZprava] = React.useState('');
+  const [odeslano, setOdeslano] = React.useState(false);
 
   const mailto = React.useMemo(() => {
     const telo = [
@@ -23,16 +24,18 @@ export function Kontakt() {
       `Telefon nebo e-mail: ${kontakt}`,
     ].join('\n');
     return `mailto:${site.email}?subject=${encodeURIComponent(
-      'Poptávka z webu',
+      sections.kontakt.predmet,
     )}&body=${encodeURIComponent(telo)}`;
   }, [jmeno, kontakt, zprava]);
 
   return (
-    <section id="kontakt" className="border-t border-line bg-ink py-20 lg:py-28">
+    <section
+      id="kontakt"
+      className="scroll-mt-16 border-t border-line bg-ink py-20 lg:scroll-mt-20 lg:py-28"
+    >
       <div className="shell">
         <SectionHead
           tone="dark"
-          label={sections.kontakt.label}
           title={sections.kontakt.title}
           lead={sections.kontakt.lead}
         />
@@ -43,11 +46,11 @@ export function Kontakt() {
               href={`tel:${site.phoneHref}`}
               className="group/tel block border-b border-paper/15 pb-7"
             >
-              <span className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-rail text-paper/50">
+              <span className="flex items-center gap-2 text-[14px] text-paper/70">
                 <Phone className="h-3.5 w-3.5" aria-hidden />
-                Telefon
+                {sections.kontakt.telefonLabel}
               </span>
-              <span className="mt-3 block font-display text-[clamp(1.9rem,4vw,2.7rem)] font-bold leading-none tracking-tightest text-paper transition-colors group-hover/tel:text-signal">
+              <span className="mt-3 block font-mono text-[clamp(1.9rem,4vw,2.7rem)] font-medium leading-none tracking-[-0.03em] text-paper underline-offset-[6px] group-hover/tel:underline">
                 {site.phone}
               </span>
             </a>
@@ -56,17 +59,17 @@ export function Kontakt() {
               href={`mailto:${site.email}`}
               className="group/mail block border-b border-paper/15 py-7"
             >
-              <span className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-rail text-paper/50">
+              <span className="flex items-center gap-2 text-[14px] text-paper/70">
                 <Mail className="h-3.5 w-3.5" aria-hidden />
-                E-mail
+                {sections.kontakt.emailLabel}
               </span>
-              <span className="mt-3 block text-[17px] text-paper transition-colors group-hover/mail:text-signal">
+              <span className="mt-3 block break-all text-[17px] text-paper underline-offset-4 group-hover/mail:underline">
                 {site.email}
               </span>
             </a>
 
             <div className="pt-7">
-              <span className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-rail text-paper/50">
+              <span className="flex items-center gap-2 text-[14px] text-paper/70">
                 <MapPin className="h-3.5 w-3.5" aria-hidden />
                 {sections.kontakt.kdeLabel}
               </span>
@@ -77,62 +80,94 @@ export function Kontakt() {
           </Reveal>
 
           <Reveal delay={0.08} className="bg-ink p-7 lg:p-10">
-            <span className="rail-label text-paper/50">
+            <h3 className="font-display text-[20px] font-bold tracking-tightest text-paper">
               {sections.kontakt.formLabel}
-            </span>
-            <p className="mt-4 max-w-[42ch] text-[15px] leading-relaxed text-paper/65 text-pretty">
+            </h3>
+            <p className="mt-3 max-w-[42ch] text-[15px] leading-relaxed text-paper/70 text-pretty">
               {sections.kontakt.formLead}
             </p>
 
             <form
-              className="mt-7 space-y-3"
+              className="mt-7 space-y-4"
               onSubmit={(e) => {
                 e.preventDefault();
                 window.location.href = mailto;
+                setOdeslano(true);
               }}
             >
               <div>
-                <label htmlFor="jmeno" className="sr-only">
-                  Jméno
+                <label
+                  htmlFor="jmeno"
+                  className="mb-1.5 block text-[14px] text-paper/80"
+                >
+                  {sections.kontakt.pole.jmeno}
                 </label>
                 <input
                   id="jmeno"
+                  autoComplete="name"
                   className={pole}
-                  placeholder="Jméno"
                   value={jmeno}
                   onChange={(e) => setJmeno(e.target.value)}
                   required
                 />
               </div>
               <div>
-                <label htmlFor="kontakt" className="sr-only">
-                  Telefon nebo e-mail
+                <label
+                  htmlFor="kontakt"
+                  className="mb-1.5 block text-[14px] text-paper/80"
+                >
+                  {sections.kontakt.pole.kontakt}
                 </label>
                 <input
                   id="kontakt"
                   className={pole}
-                  placeholder="Telefon nebo e-mail"
                   value={kontakt}
                   onChange={(e) => setKontakt(e.target.value)}
                   required
                 />
               </div>
               <div>
-                <label htmlFor="zprava" className="sr-only">
-                  Zpráva
+                <label
+                  htmlFor="zprava"
+                  className="mb-1.5 block text-[14px] text-paper/80"
+                >
+                  {sections.kontakt.pole.zprava}
                 </label>
                 <textarea
                   id="zprava"
                   className={`${pole} min-h-[132px] resize-y`}
-                  placeholder="O jaký dům jde a co potřebujete"
                   value={zprava}
                   onChange={(e) => setZprava(e.target.value)}
                   required
                 />
               </div>
-              <Button type="submit" size="lg" variant="signal" className="w-full">
-                Odeslat poptávku
+              <Button
+                type="submit"
+                size="lg"
+                variant="signal"
+                className="mt-2 w-full"
+              >
+                {sections.kontakt.odeslat}
               </Button>
+              <p
+                className="text-[14px] leading-relaxed text-paper/70"
+                aria-live="polite"
+              >
+                {odeslano ? (
+                  <>
+                    {sections.kontakt.odeslano}{' '}
+                    <a
+                      href={`mailto:${site.email}`}
+                      className="text-paper underline underline-offset-4"
+                    >
+                      {site.email}
+                    </a>
+                    .
+                  </>
+                ) : (
+                  sections.kontakt.povinne
+                )}
+              </p>
             </form>
           </Reveal>
         </div>

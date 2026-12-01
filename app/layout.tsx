@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { Archivo, Inter_Tight, JetBrains_Mono } from 'next/font/google';
+import { Archivo, JetBrains_Mono, Public_Sans } from 'next/font/google';
 import { site } from '@/lib/site';
 import './globals.css';
 
@@ -11,7 +11,7 @@ const display = Archivo({
   display: 'swap',
 });
 
-const sans = Inter_Tight({
+const sans = Public_Sans({
   subsets: ['latin', 'latin-ext'],
   variable: '--font-sans',
   display: 'swap',

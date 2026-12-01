@@ -6,7 +6,7 @@ import * as Dialog from '@radix-ui/react-dialog';
 import { X, ChevronLeft, ChevronRight } from 'lucide-react';
 import { Reveal, RevealGroup, RevealItem } from '@/components/ui/reveal';
 import { SectionHead } from '@/components/section';
-import { photos, photoGroups, sections, services } from '@/lib/site';
+import { galleryPhotos as photos, photoGroups, sections, services } from '@/lib/site';
 import { cn } from '@/lib/utils';
 
 /** Prázdný stav: rámečky s popisem záběru, dokud nejsou fotky z realizací. */
@@ -19,14 +19,14 @@ function Placeholders() {
             className="flex aspect-[4/3] items-center justify-center border border-dashed border-line-strong plan-grid"
             aria-hidden
           >
-            <span className="font-mono text-[11px] uppercase tracking-rail text-ink-muted">
+            <span className="font-mono text-[12px] text-ink-muted">
               {sections.realizace.prazdnyRamecek}
             </span>
           </div>
-          <p className="mt-4 font-mono text-[11px] uppercase tracking-rail text-ink-muted">
+          <p className="mt-4 font-mono text-[12px] text-ink-muted">
             {service.title}
           </p>
-          <p className="mt-2 text-[14px] leading-relaxed text-ink-soft text-pretty">
+          <p className="mt-2 text-[15px] leading-relaxed text-ink-soft text-pretty">
             {service.shot}
           </p>
         </RevealItem>
@@ -57,12 +57,10 @@ export function Realizace() {
   return (
     <section
       id="realizace"
-      className="border-t border-line bg-paper py-20 lg:py-28"
+      className="scroll-mt-16 border-t border-line bg-paper-deep/50 py-20 lg:scroll-mt-20 lg:py-28"
     >
       <div className="shell">
         <SectionHead
-          align="between"
-          label={sections.realizace.label}
           title={sections.realizace.title}
           lead={
             photos.length
@@ -89,7 +87,7 @@ export function Realizace() {
                         type="button"
                         onClick={() => setGroup(g.id)}
                         className={cn(
-                          'px-5 py-2.5 font-mono text-[11px] uppercase tracking-rail transition-colors',
+                          'px-5 py-2.5 font-mono text-[12px] transition-colors',
                           group === g.id
                             ? 'bg-ink text-paper'
                             : 'bg-paper text-ink-muted hover:text-ink',
@@ -102,11 +100,11 @@ export function Realizace() {
               </Reveal>
             ) : null}
 
-            {/* Sloupcová sazba, ne pevný ořez: telefonní snímky na výšku by se
-                ve 4:3 uřízly přesně tam, kde je ta namontovaná věc. */}
-            <RevealGroup className="mt-12 columns-2 gap-3 sm:gap-5 lg:columns-3">
+            {/* Kontaktní arch: fotky v přirozeném poměru stran a nejvýš v původní
+                velikosti. Mají kolem 450 px, větší by byly rozmazané. */}
+            <RevealGroup className="mt-12 grid grid-cols-2 items-start gap-3 sm:grid-cols-3 sm:gap-5 lg:grid-cols-5">
               {shown.map((photo, i) => (
-                <RevealItem key={photo.src} className="mb-3 break-inside-avoid sm:mb-5">
+                <RevealItem key={photo.src}>
                   <button
                     type="button"
                     onClick={() => setOpen(i)}
@@ -120,12 +118,12 @@ export function Realizace() {
                         src={photo.src}
                         alt={photo.alt}
                         fill
-                        sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 46vw"
+                        sizes="(min-width: 1024px) 240px, (min-width: 640px) 30vw, 46vw"
                         className="object-cover"
                       />
                       <span className="absolute inset-0 bg-ink/0 transition-colors duration-300 group-hover/photo:bg-ink/10" />
                     </span>
-                    <span className="mt-3 block border-t border-line pt-3 font-mono text-[11px] uppercase tracking-rail text-ink-muted">
+                    <span className="mt-3 block border-t border-line pt-3 font-mono text-[12px] text-ink-muted">
                       {photo.caption}
                     </span>
                   </button>
@@ -143,6 +141,7 @@ export function Realizace() {
         <Dialog.Portal>
           <Dialog.Overlay className="fixed inset-0 z-[80] bg-ink/95" />
           <Dialog.Content
+            aria-describedby={undefined}
             className="fixed inset-0 z-[90] flex items-center justify-center p-4 outline-none sm:p-10"
             onKeyDown={(e) => {
               if (e.key === 'ArrowRight') move(1);
@@ -153,20 +152,25 @@ export function Realizace() {
               {active?.caption ?? 'Fotka realizace'}
             </Dialog.Title>
             {active ? (
-              <figure className="max-h-full w-full max-w-5xl">
+              // Nikdy větší než originál: fotky mají kolem 450 px a zvětšené by byly rozmazané.
+              <figure
+                style={{
+                  width: `min(100%, ${active.w}px, calc((100svh - 10rem) * ${active.w / active.h}))`,
+                }}
+              >
                 <div
-                  className="relative mx-auto w-full"
+                  className="relative w-full"
                   style={{ aspectRatio: `${active.w} / ${active.h}` }}
                 >
                   <Image
                     src={active.src}
                     alt={active.alt}
                     fill
-                    sizes="100vw"
+                    sizes={`${active.w}px`}
                     className="object-contain"
                   />
                 </div>
-                <figcaption className="mt-4 text-center font-mono text-[11px] uppercase tracking-rail text-paper/60">
+                <figcaption className="mt-4 text-center font-mono text-[12px] text-paper/70">
                   {active.caption}
                 </figcaption>
               </figure>
@@ -175,7 +179,7 @@ export function Realizace() {
             <button
               type="button"
               onClick={() => move(-1)}
-              aria-label="Předchozí fotka"
+              aria-label={sections.realizace.predchozi}
               className="absolute left-3 top-1/2 flex h-12 w-12 -translate-y-1/2 items-center justify-center border border-paper/25 text-paper transition-colors hover:bg-paper hover:text-ink sm:left-6"
             >
               <ChevronLeft className="h-5 w-5" />
@@ -183,13 +187,13 @@ export function Realizace() {
             <button
               type="button"
               onClick={() => move(1)}
-              aria-label="Další fotka"
+              aria-label={sections.realizace.dalsi}
               className="absolute right-3 top-1/2 flex h-12 w-12 -translate-y-1/2 items-center justify-center border border-paper/25 text-paper transition-colors hover:bg-paper hover:text-ink sm:right-6"
             >
               <ChevronRight className="h-5 w-5" />
             </button>
             <Dialog.Close
-              aria-label="Zavřít"
+              aria-label={sections.realizace.zavrit}
               className="absolute right-3 top-3 flex h-12 w-12 items-center justify-center border border-paper/25 text-paper transition-colors hover:bg-paper hover:text-ink sm:right-6 sm:top-6"
             >
               <X className="h-5 w-5" />

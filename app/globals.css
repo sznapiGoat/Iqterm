@@ -27,9 +27,23 @@
   }
 
   :focus-visible {
-    outline: 2px solid #215c7b;
+    outline: 2px solid theme('colors.steel.DEFAULT');
     outline-offset: 3px;
-    border-radius: 2px;
+    border-radius: 0;
+  }
+
+  /* Na tmavých plochách (servis, kontakt, lightbox) by byl ocelový outline skoro neviditelný. */
+  .bg-ink :focus-visible,
+  [role='dialog'] :focus-visible {
+    outline-color: theme('colors.paper.DEFAULT');
+  }
+
+  /* Bez 300ms prodlevy po tapnutí na starších mobilních prohlížečích. */
+  a,
+  button,
+  input,
+  textarea {
+    touch-action: manipulation;
   }
 }
 
@@ -43,27 +57,12 @@
     @apply font-mono text-[11px] uppercase tracking-rail text-ink-muted;
   }
 
-  /* Milimetrový papír za herem — podklad projektu, ne dekorace. */
+  /* Milimetrový papír pod řezem domem: výkresový list, jen za kresbou. */
   .plan-grid {
     background-image:
       linear-gradient(to right, rgba(14, 18, 22, 0.05) 1px, transparent 1px),
       linear-gradient(to bottom, rgba(14, 18, 22, 0.04) 1px, transparent 1px);
-    background-size: 88px 88px;
-  }
-
-  /* Kóta: měřítko, které odděluje větev teplo od větve vzduch. */
-  .dim-ticks {
-    background-image: linear-gradient(
-      to right,
-      rgba(14, 18, 22, 0.26) 1px,
-      transparent 1px
-    );
-    background-size: 12px 100%;
-  }
-
-  /* Teplotní přechod: jediné místo, kde se obě barvy potkají. */
-  .branch-rule {
-    background: linear-gradient(to right, #c4421f, #215c7b);
+    background-size: 24px 24px;
   }
 }
 
@@ -74,22 +73,5 @@
 
   .text-pretty {
     text-wrap: pretty;
-  }
-
-  .edge-fade {
-    -webkit-mask-image: linear-gradient(
-      to right,
-      transparent,
-      #000 8%,
-      #000 92%,
-      transparent
-    );
-    mask-image: linear-gradient(
-      to right,
-      transparent,
-      #000 8%,
-      #000 92%,
-      transparent
-    );
   }
 }

@@ -13,7 +13,8 @@ const config: Config = {
         ink: {
           DEFAULT: '#0E1216',
           soft: '#293036',
-          muted: '#69717A',
+          // 5.65:1 na paper, 5.06:1 na paper.deep (původní #69717A měl 4.46:1)
+          muted: '#5A6169',
         },
         // Chladná větev: klimatizace, rekuperace, vzduch.
         steel: {
@@ -41,14 +42,9 @@ const config: Config = {
       maxWidth: {
         shell: '78rem',
       },
-      keyframes: {
-        'rail-scan': {
-          '0%': { transform: 'translateX(-100%)' },
-          '100%': { transform: 'translateX(100%)' },
-        },
-      },
-      animation: {
-        'rail-scan': 'rail-scan 2.4s ease-in-out infinite',
+      // Jediný easing webu, stejný jako EASE ve framer-motion.
+      transitionTimingFunction: {
+        standard: 'cubic-bezier(0.22, 1, 0.36, 1)',
       },
     },
   },
