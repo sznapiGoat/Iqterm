@@ -34,7 +34,14 @@ const MARKERS: Record<string, { x: number; y: number }> = {
  * na jednom obrázku. Najetí na položku legendy (nebo focus) ztlumí ostatní
  * systémy, klik vede na řádek služby.
  */
-export function DumSchema({ className }: { className?: string }) {
+export function DumSchema({
+  className,
+  compact = false,
+}: {
+  className?: string;
+  /** Užší varianta přes fotku v hero: menší okraje, legenda vždy ve dvou sloupcích. */
+  compact?: boolean;
+}) {
   const reduce = useReducedMotion();
   const [active, setActive] = React.useState<string | null>(null);
 
@@ -71,7 +78,12 @@ export function DumSchema({ className }: { className?: string }) {
 
   return (
     <figure className={className}>
-      <div className="plan-grid border border-line-strong bg-paper p-4 sm:p-6">
+      <div
+        className={cn(
+          'plan-grid border border-line-strong bg-paper',
+          compact ? 'p-3' : 'p-4 sm:p-6',
+        )}
+      >
         <svg
           viewBox="0 0 640 440"
           className="w-full"
@@ -157,7 +169,12 @@ export function DumSchema({ className }: { className?: string }) {
         </svg>
       </div>
 
-      <figcaption className="mt-4 grid grid-cols-2 gap-px bg-line sm:grid-cols-4">
+      <figcaption
+        className={cn(
+          'grid grid-cols-2 gap-px border-x border-b border-line-strong bg-line',
+          !compact && 'sm:grid-cols-4',
+        )}
+      >
         {schemaLegend.map((item) => (
           <a
             key={item.n}

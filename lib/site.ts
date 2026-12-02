@@ -296,9 +296,12 @@ export const photos: Photo[] = [
   },
 ];
 
-/** Fotky, které nejsou u žádné služby. Ty, co jsou, by se v galerii opakovaly. */
+/** Fotka v hero. Jediná ve větším rozlišení (960 px), proto ona. */
+const heroPhotoSrc = '/fotky/odtah-v-podkrovi.webp';
+
+/** Fotky, které nejsou v hero ani u žádné služby. Jinak by se v galerii opakovaly. */
 export const galleryPhotos = photos.filter(
-  (p) => !services.some((s) => s.photo === p.src),
+  (p) => p.src !== heroPhotoSrc && !services.some((s) => s.photo === p.src),
 );
 
 /** Filtr má smysl teprve zhruba od dvanácti fotek, do té doby jen překáží. */
@@ -340,6 +343,7 @@ export const hero = {
   title: 'Topení, klimatizace a rekuperace v Ostravě',
   lead: 'Podlahovka, kotle, tepelná čerpadla, klimatizace a rekuperace. Topení i vzduchotechniku navrhujeme naráz, aby si rozvody v domě nepřekážely.',
   ctaSecondary: 'Co montujeme',
+  photo: heroPhotoSrc,
 };
 
 /** Legenda k řezu domem v hero sekci. Čísla odpovídají kresbě, `service` je kotva řádku služby. */
@@ -367,7 +371,7 @@ export const sections = {
   },
   realizace: {
     title: 'Další zakázky z Ostravy a okolí',
-    lead: 'Odtahy spalin, kotelna a rozvody větrání. Fotky ke kotli, jednotkám a rekuperaci jsou u služeb výš.',
+    lead: 'Vyústění odtahu, kotelna a rozvody větrání. Fotky ke kotli, jednotkám a rekuperaci jsou u služeb výš.',
     leadPrazdno: 'Fotky z dokončených montáží doplňujeme. Zatím je tady vidět, co na nich bude.',
     prazdnyRamecek: 'Místo pro fotku',
     zavrit: 'Zavřít',
