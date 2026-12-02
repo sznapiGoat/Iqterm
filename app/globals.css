@@ -66,6 +66,47 @@
   }
 }
 
+/*
+ * Tok v řezu domem (components/dum-schema.tsx): světlé mezery jedou po čáře.
+ * Perioda čárkování 16 = posun o -16, smyčka je bez skoku. Naběhne až po
+ * nakreslení schématu, mimo obrazovku stojí, při omezeném pohybu se nehýbe.
+ */
+@layer components {
+  .flow {
+    stroke-dasharray: 4 12;
+    opacity: 0;
+    animation:
+      flow 1.4s linear infinite,
+      flow-in 0.5s ease-out 1.1s forwards;
+  }
+
+  .flow-slow {
+    animation-duration: 2.4s, 0.5s;
+  }
+
+  .fan {
+    transform-box: view-box;
+    transform-origin: 612px 353px;
+    animation: spin 1.6s linear infinite;
+  }
+
+  .schema-paused .flow,
+  .schema-paused .fan {
+    animation-play-state: paused;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .flow {
+      animation: none;
+      opacity: 0;
+    }
+
+    .fan {
+      animation: none;
+    }
+  }
+}
+
 @layer utilities {
   .text-balance {
     text-wrap: balance;
@@ -73,5 +114,23 @@
 
   .text-pretty {
     text-wrap: pretty;
+  }
+}
+
+@keyframes flow {
+  to {
+    stroke-dashoffset: -16;
+  }
+}
+
+@keyframes flow-in {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
   }
 }

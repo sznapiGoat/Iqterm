@@ -102,7 +102,7 @@ export function Realizace() {
 
             {/* Kontaktní arch: fotky v přirozeném poměru stran a nejvýš v původní
                 velikosti. Mají kolem 450 px, větší by byly rozmazané. */}
-            <RevealGroup className="mt-12 grid grid-cols-2 items-start gap-3 sm:gap-5 lg:grid-cols-4">
+            <RevealGroup className="mt-12 grid grid-cols-2 items-start gap-3 sm:grid-cols-3 sm:gap-5 lg:grid-cols-5">
               {shown.map((photo, i) => (
                 <RevealItem key={photo.src}>
                   <button
@@ -118,7 +118,7 @@ export function Realizace() {
                         src={photo.src}
                         alt={photo.alt}
                         fill
-                        sizes="(min-width: 1024px) 300px, 46vw"
+                        sizes="(min-width: 1024px) 240px, (min-width: 640px) 30vw, 46vw"
                         className="object-cover"
                       />
                       <span className="absolute inset-0 bg-ink/0 transition-colors duration-300 group-hover/photo:bg-ink/10" />

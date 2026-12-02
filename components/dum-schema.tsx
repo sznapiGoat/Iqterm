@@ -1,7 +1,7 @@
 'use client';
 
 import * as React from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
+import { motion, useInView, useReducedMotion } from 'framer-motion';
 import { schemaLegend } from '@/lib/site';
 import { cn } from '@/lib/utils';
 
@@ -33,17 +33,16 @@ const MARKERS: Record<string, { x: number; y: number }> = {
  * Řez rodinným domem místo hero fotky: čtyři systémy, které firma montuje,
  * na jednom obrázku. Najetí na položku legendy (nebo focus) ztlumí ostatní
  * systémy, klik vede na řádek služby.
+ *
+ * Po nakreslení systémy „běží“: voda teče smyčkami, chladivo k venkovní
+ * jednotce, vzduch rozvody, spaliny komínem, točí se ventilátor. Pohyb ukazuje,
+ * jak to v domě funguje, a mimo obrazovku se zastaví (třídy v globals.css).
  */
-export function DumSchema({
-  className,
-  compact = false,
-}: {
-  className?: string;
-  /** Užší varianta přes fotku v hero: menší okraje, legenda vždy ve dvou sloupcích. */
-  compact?: boolean;
-}) {
+export function DumSchema({ className }: { className?: string }) {
   const reduce = useReducedMotion();
   const [active, setActive] = React.useState<string | null>(null);
+  const ref = React.useRef<HTMLElement>(null);
+  const inView = useInView(ref, { amount: 0.2 });
 
   const draw = (delay: number) =>
     reduce
@@ -77,13 +76,8 @@ export function DumSchema({
   );
 
   return (
-    <figure className={className}>
-      <div
-        className={cn(
-          'plan-grid border border-line-strong bg-paper',
-          compact ? 'p-3' : 'p-4 sm:p-6',
-        )}
-      >
+    <figure ref={ref} className={cn(className, !inView && 'schema-paused')}>
+      <div className="plan-grid border border-line-strong bg-paper p-4 sm:p-6">
         <svg
           viewBox="0 0 640 440"
           className="w-full"
@@ -117,6 +111,7 @@ export function DumSchema({
               strokeLinejoin="miter"
               {...draw(0.1)}
             />
+            <path d={SMYCKY} fill="none" className="flow stroke-paper" strokeWidth="3" />
             <line x1="88" y1="378" x2="440" y2="378" className="stroke-ink" strokeOpacity="0.35" strokeWidth="1" />
             {marker('1')}
           </g>
@@ -126,7 +121,8 @@ export function DumSchema({
             <rect x="480" y="292" width="62" height="82" fill="none" className="stroke-signal" strokeWidth="2" />
             <line x1="480" y1="316" x2="542" y2="316" className="stroke-signal" strokeWidth="1.25" />
             <path d="M511 292v-52" fill="none" className="stroke-ink" strokeOpacity="0.45" strokeWidth="1.25" />
-            <path d="M511 240v-88" fill="none" className="stroke-ink" strokeOpacity="0.25" strokeWidth="1.25" strokeDasharray="4 5" />
+            <path d="M511 240v-88" fill="none" className="stroke-ink" strokeOpacity="0.15" strokeWidth="1.25" />
+            <path d="M511 240v-88" fill="none" className="flow flow-slow stroke-ink" strokeOpacity="0.5" strokeWidth="1.25" />
             {marker('2')}
           </g>
 
@@ -143,6 +139,7 @@ export function DumSchema({
             />
             <rect x="592" y="330" width="40" height="46" fill="none" className="stroke-steel" strokeWidth="2" />
             <circle cx="612" cy="353" r="13" fill="none" className="stroke-steel" strokeWidth="1.25" />
+            <path d="M612 343v20M603.3 348l17.4 10M603.3 358l17.4-10" fill="none" className="fan stroke-steel" strokeWidth="1.25" />
             <motion.path
               d="M176 201h120v148h296"
               fill="none"
@@ -151,6 +148,7 @@ export function DumSchema({
               strokeDasharray="5 5"
               {...draw(0.3)}
             />
+            <path d="M140 214v34M176 201h120v148h296" fill="none" className="flow stroke-paper" strokeWidth="2" />
             {marker('3')}
           </g>
 
@@ -164,17 +162,18 @@ export function DumSchema({
               strokeWidth="2"
               {...draw(0.4)}
             />
+            <path
+              d="M286 119H150v62M360 119h136v62M150 181h-38M496 181h42"
+              fill="none"
+              className="flow flow-slow stroke-paper"
+              strokeWidth="2.5"
+            />
             {marker('4')}
           </g>
         </svg>
       </div>
 
-      <figcaption
-        className={cn(
-          'grid grid-cols-2 gap-px border-x border-b border-line-strong bg-line',
-          !compact && 'sm:grid-cols-4',
-        )}
-      >
+      <figcaption className="mt-4 grid grid-cols-2 gap-px bg-line sm:grid-cols-4">
         {schemaLegend.map((item) => (
           <a
             key={item.n}

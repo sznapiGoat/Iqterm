@@ -40,7 +40,7 @@ Logo ani barvy firmy zatím nemáme. Až dodají, signal se přizpůsobí.
 1. Hero: text vlevo, řez domem vpravo. Čísla v legendě jsou odkazy na řádky služeb.
 2. Co montujeme: rejstřík po řádcích (název | popis + odrážky | fotka, pokud je), rozdělený
    na Teplo a Vzduch. Žádné karty.
-3. Realizace: kontaktní arch (4 sloupce desktop, 2 mobil) z fotek, které nejsou v hero ani u služeb. Max. nativní velikost, lightbox nezvětšuje nad originál.
+3. Realizace: kontaktní arch (5 sloupců desktop, 2 mobil) z fotek, které nejsou u služeb. Max. nativní velikost, lightbox nezvětšuje nad originál.
 4. Jak to probíhá: vodorovná časová osa (desktop) / svislá (mobil). Čísla kroků jsou skutečné pořadí.
 5. Servis (tmavá 1/2): tabulka co | jak často | proč.
 6. Ceník: vlevo nadpis + telefon (sticky), vpravo „z čeho se skládá cena“ jako mřížka 2 × 2.
